@@ -1,11 +1,19 @@
 import { useEffect } from "react";
 
-const SEO = ({ title, description }: { title: string; description: string }) => {
+const SEO = ({
+  title,
+  description,
+}: {
+  title: string;
+  description: string;
+}) => {
   useEffect(() => {
-    document.title = `${title} | Printage Press`;
+    document.title = `${title}`;
 
     const setMeta = (attr: string, key: string, value: string) => {
-      let el = document.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+      let el = document.querySelector<HTMLMetaElement>(
+        `meta[${attr}="${key}"]`,
+      );
       if (!el) {
         el = document.createElement("meta");
         el.setAttribute(attr, key);
@@ -15,7 +23,7 @@ const SEO = ({ title, description }: { title: string; description: string }) => 
     };
 
     setMeta("name", "description", description);
-    setMeta("property", "og:title", `${title} | Printage Press`);
+    setMeta("property", "og:title", `${title}`);
     setMeta("property", "og:description", description);
     setMeta("property", "og:type", "website");
   }, [title, description]);
